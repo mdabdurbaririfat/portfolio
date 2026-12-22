@@ -1,0 +1,1900 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Md. Abdur Bari Rifat — Graphic Designer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            anton: ['Anton', 'sans-serif'],
+            grotesk: ['"Space Grotesk"', 'sans-serif'],
+          },
+          colors: {
+            ink: '#0a0805',
+            surface: '#14100a',
+            flame: '#ff7a1a',
+            amberd: '#ffb347'
+          }
+        }
+      }
+    }
+
+    </script>
+    <style>
+    :root {
+      --orange: #ff7a1a;
+      --amber: #ffb347;
+      --ember: #ff4d00;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #0a0805;
+      color: #e9e2d8;
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    ::selection {
+      background: var(--orange);
+      color: #0a0805;
+    }
+
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #0a0805;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--orange), var(--ember));
+      border-radius: 10px;
+    }
+
+    /* ---------- Preloader ---------- */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #0a0805;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .loader-ring {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, .07);
+      border-top-color: var(--orange);
+      border-right-color: var(--amber);
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    #loader-text {
+      font-family: 'Anton';
+      letter-spacing: 8px;
+      font-size: 13px;
+      color: #8a7f70;
+      text-transform: uppercase;
+    }
+
+    /* ---------- Scroll Progress ---------- */
+    #progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      z-index: 100;
+      transform-origin: left;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, var(--amber), var(--orange), var(--ember));
+    }
+
+    /* ---------- Cursor ---------- */
+    .cursor-dot,
+    .cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9998;
+      border-radius: 50%;
+    }
+
+    .cursor-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--amber);
+    }
+
+    .cursor-ring {
+      width: 40px;
+      height: 40px;
+      border: 1.5px solid rgba(255, 122, 26, .65);
+      transition: width .3s, height .3s, border-color .3s, background .3s;
+    }
+
+    .cursor-ring.hovering {
+      width: 70px;
+      height: 70px;
+      background: rgba(255, 122, 26, .12);
+      border-color: var(--amber);
+    }
+
+    @media (max-width:768px) {
+
+      .cursor-dot,
+      .cursor-ring {
+        display: none;
+      }
+
+      body {
+        cursor: auto;
+      }
+    }
+
+    /* ---------- Cinematic Background ---------- */
+    .mesh-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(130px);
+      will-change: transform;
+    }
+
+    .blob-1 {
+      width: 55vw;
+      height: 55vw;
+      background: radial-gradient(circle, #ff7a1a, transparent 70%);
+      opacity: .26;
+      top: -20%;
+      left: -15%;
+      animation: drift1 22s ease-in-out infinite alternate;
+    }
+
+    .blob-2 {
+      width: 45vw;
+      height: 45vw;
+      background: radial-gradient(circle, #b3541e, transparent 70%);
+      opacity: .24;
+      bottom: -15%;
+      right: -10%;
+      animation: drift2 26s ease-in-out infinite alternate;
+    }
+
+    .blob-3 {
+      width: 35vw;
+      height: 35vw;
+      background: radial-gradient(circle, #ffb347, transparent 70%);
+      opacity: .12;
+      top: 45%;
+      left: 55%;
+      animation: drift3 30s ease-in-out infinite alternate;
+    }
+
+    @keyframes drift1 {
+      to {
+        transform: translate(12vw, 10vh) scale(1.15);
+      }
+    }
+
+    @keyframes drift2 {
+      to {
+        transform: translate(-10vw, -12vh) scale(.9);
+      }
+    }
+
+    @keyframes drift3 {
+      to {
+        transform: translate(-14vw, 8vh) scale(1.2);
+      }
+    }
+
+    .noise {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .05;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .grid-lines {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image: linear-gradient(rgba(255, 180, 120, .03) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 180, 120, .03) 1px, transparent 1px);
+      background-size: 70px 70px;
+      mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+    }
+
+    .vignette {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, .55) 100%);
+    }
+
+    /* ---------- Glass ---------- */
+    .glass {
+      background: rgba(255, 255, 255, .035);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, .08);
+    }
+
+    .glass-hover {
+      transition: all .45s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .glass-hover:hover {
+      background: rgba(255, 255, 255, .06);
+      border-color: rgba(255, 122, 26, .4);
+      transform: translateY(-6px);
+      box-shadow: 0 24px 60px -20px rgba(255, 122, 26, .35);
+    }
+
+    /* ---------- Typography ---------- */
+    .display {
+      font-family: 'Anton', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(120deg, #ffb347 0%, #ff7a1a 50%, #ff4d00 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 200% auto;
+      animation: shine 6s linear infinite;
+    }
+
+    @keyframes shine {
+      to {
+        background-position: 200% center;
+      }
+    }
+
+    .stroke-text {
+      -webkit-text-stroke: 1.5px rgba(255, 255, 255, .14);
+      -webkit-text-fill-color: transparent;
+    }
+
+    .stroke-orange {
+      -webkit-text-stroke: 1.5px rgba(255, 122, 26, .5);
+      -webkit-text-fill-color: transparent;
+    }
+
+    .echo {
+      position: absolute;
+      top: -1.5rem;
+      left: -0.5rem;
+      font-size: clamp(3.5rem, 11vw, 8.5rem);
+      line-height: 1;
+      opacity: .3;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+    }
+
+    /* ---------- Logo ---------- */
+    .logo-img {
+      mix-blend-mode: screen;
+      filter: drop-shadow(0 0 14px rgba(255, 122, 26, .25));
+    }
+
+    /* ---------- Nav ---------- */
+    .nav-link {
+      position: relative;
+      transition: color .3s;
+      font-size: 13px;
+      letter-spacing: .5px;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--amber), var(--orange));
+      transition: width .35s cubic-bezier(.22, 1, .36, 1);
+      border-radius: 2px;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    .nav-link.active {
+      color: #fff;
+    }
+
+    /* ---------- Buttons ---------- */
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(120deg, var(--orange), var(--ember));
+      transition: all .4s cubic-bezier(.22, 1, .36, 1);
+      box-shadow: 0 10px 40px -10px rgba(255, 122, 26, .55);
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, var(--amber), var(--orange));
+      opacity: 0;
+      transition: opacity .4s;
+    }
+
+    .btn-primary:hover::before {
+      opacity: 1;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 50px -10px rgba(255, 179, 71, .5);
+    }
+
+    .btn-primary span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255, 255, 255, .2);
+      transition: all .4s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--amber);
+      background: rgba(255, 179, 71, .08);
+      transform: translateY(-3px);
+    }
+
+    /* ---------- Marquee ---------- */
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+    }
+
+    @keyframes marquee {
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* ---------- Timeline ---------- */
+    .timeline-line {
+      position: absolute;
+      left: 11px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--amber), var(--orange), var(--ember));
+      border-radius: 2px;
+      opacity: .5;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #14100a;
+      border: 2px solid var(--orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .timeline-dot::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(120deg, var(--amber), var(--orange));
+    }
+
+    /* ---------- Zero-Crop Photo Frame ---------- */
+    .photo-box {
+      position: relative;
+      overflow: hidden;
+      height: 250px;
+    }
+
+    .photo-blur {
+      position: absolute;
+      inset: -25px;
+      background-size: cover;
+      background-position: center;
+      filter: blur(26px) brightness(.45) saturate(1.2);
+      transform: scale(1.25);
+    }
+
+    .photo-img {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 14px;
+      transition: transform .6s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .glass-hover:hover .photo-img {
+      transform: scale(1.03);
+    }
+
+    /* ---------- Skills ---------- */
+    .skill-bar {
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, .07);
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      height: 100%;
+      width: 0;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--amber), var(--orange));
+      transition: width 1.4s cubic-bezier(.22, 1, .36, 1);
+      position: relative;
+    }
+
+    .skill-fill::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 12px var(--orange);
+    }
+
+    /* ---------- Badge / Misc ---------- */
+    .badge {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--amber);
+      border: 1px solid rgba(255, 179, 71, .3);
+      padding: 6px 16px;
+      border-radius: 99px;
+      background: rgba(255, 122, 26, .08);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 8px var(--orange);
+    }
+
+    .social-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .35s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .social-icon:hover {
+      transform: translateY(-5px) rotate(-6deg);
+      background: rgba(255, 122, 26, .2);
+      border-color: rgba(255, 179, 71, .5);
+    }
+
+    .float-anim {
+      animation: floaty 5s ease-in-out infinite;
+    }
+
+    @keyframes floaty {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-14px);
+      }
+    }
+
+    .tab-btn,
+    .filter-btn {
+      transition: all .35s;
+    }
+
+    .tab-btn.active,
+    .filter-btn.active {
+      background: linear-gradient(120deg, var(--orange), var(--ember));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 8px 30px -8px rgba(255, 122, 26, .55);
+    }
+
+    input,
+    textarea {
+      transition: all .3s;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--orange) !important;
+      box-shadow: 0 0 0 4px rgba(255, 122, 26, .12);
+      outline: none;
+    }
+
+    .tilt {
+      transform-style: preserve-3d;
+      transition: transform .3s ease;
+    }
+
+    .reveal {
+      opacity: 0;
+    }
+
+    #mobile-menu {
+      transition: all .4s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    /* ---------- Hero Frame ---------- */
+    .frame-ring {
+      border-radius: 34px;
+      padding: 3px;
+      background: linear-gradient(160deg, var(--amber), var(--orange) 45%, rgba(255, 77, 0, .35) 80%, var(--amber));
+      background-size: 100% 300%;
+      animation: borderFlow 7s linear infinite;
+    }
+
+    @keyframes borderFlow {
+      to {
+        background-position: 0 300%;
+      }
+    }
+
+    .tool-chip {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      background: rgba(20, 16, 10, .85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, .12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Anton';
+      font-size: 16px;
+      box-shadow: 0 14px 34px -12px rgba(0, 0, 0, .8);
+    }
+
+    /* ---------- Gallery ---------- */
+    .g-item {
+      break-inside: avoid;
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      margin-bottom: 20px;
+    }
+
+    .g-item img {
+      transition: transform .7s cubic-bezier(.22, 1, .36, 1);
+      display: block;
+      width: 100%;
+    }
+
+    .g-item:hover img {
+      transform: scale(1.07);
+    }
+
+    .g-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10, 8, 5, .95) 0%, rgba(10, 8, 5, .25) 50%, transparent 100%);
+      opacity: 0;
+      transition: opacity .45s;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 20px;
+    }
+
+    .g-item:hover .g-overlay {
+      opacity: 1;
+    }
+
+    .g-zoom {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: rgba(255, 122, 26, .9);
+      color: #0a0805;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: scale(0);
+      transition: transform .35s .05s;
+      font-weight: 700;
+    }
+
+    .g-item:hover .g-zoom {
+      transform: scale(1);
+    }
+
+    /* ---------- Lightbox ---------- */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9990;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #lightbox.open {
+      display: flex;
+    }
+
+    .lb-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(5, 4, 2, .94);
+      backdrop-filter: blur(10px);
+    }
+
+    .lb-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, .06);
+      border: 1px solid rgba(255, 255, 255, .12);
+      color: #fff;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .3s;
+      backdrop-filter: blur(10px);
+    }
+
+    .lb-btn:hover {
+      background: var(--orange);
+      color: #0a0805;
+      border-color: var(--orange);
+    }
+
+    #lb-img {
+      max-width: 88vw;
+      max-height: 78vh;
+      border-radius: 16px;
+      box-shadow: 0 30px 90px -20px rgba(255, 122, 26, .3);
+      border: 1px solid rgba(255, 179, 71, .2);
+    }
+
+    </style>
+  </head>
+
+  <body>
+
+    <!-- ======= PRELOADER ======= -->
+    <div id="preloader">
+      <div class="loader-ring"></div>
+      <div id="loader-text">Abdur Bari Rifat</div>
+    </div>
+
+    <div id="progress"></div>
+
+    <!-- ======= CURSOR ======= -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+
+    <!-- ======= BACKGROUND ======= -->
+    <div class="mesh-bg">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+    </div>
+    <div class="grid-lines"></div>
+    <div class="vignette"></div>
+    <div class="noise"></div>
+
+    <!-- ======= NAVBAR ======= -->
+    <header class="fixed top-0 left-0 right-0 z-50 px-4 md:px-8 pt-4">
+      <nav class="glass max-w-7xl mx-auto rounded-2xl px-5 md:px-7 py-3 flex items-center justify-between">
+        <a href="#home" class="flex items-center gap-3 hoverable">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgiPmlWoBCEou9oumYPFf436qdUmeURKeDi5wPWH2dbpWwcAvchBLJtebTn_S7gzcB68y8EBKznbxb8R5eGWVdjMHMX_Ec0mps7ujK4CfQK0-DmQV-I7h8AQi3uRo-JFfqPAL9HSrPIjvxwlrwzqER2DkbzO26krUTtbT9je2Rex_Q3dXvC8p_xWHNxw6M/s400/Md.%20Abdur%20Bari%20Rifat%20(121.92%20x%2079.2788%20cm)%20(3).png" alt="ABR Logo" class="logo-img h-12 w-auto">
+          <div class="hidden sm:block">
+            <div class="display text-white text-sm leading-tight tracking-wide">Abdur Bari Rifat</div>
+            <div class="text-[10px] text-amberd tracking-[3px] uppercase">Graphic Designer</div>
+          </div>
+        </a>
+        <div class="hidden lg:flex items-center gap-7 text-gray-400">
+          <a class="nav-link active" href="#home">Home</a>
+          <a class="nav-link" href="#about">About</a>
+          <a class="nav-link" href="#education">Education</a>
+          <a class="nav-link" href="#skills">Skills</a>
+          <a class="nav-link" href="#experience">Experience</a>
+          <a class="nav-link" href="#projects">Projects</a>
+          <a class="nav-link" href="#contact">Contact</a>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="https://drive.google.com/file/d/1PU9-XGRRy2I8SzRUp9ngL9DNm6byI1og/view?usp=sharing" target="_blank" class="hoverable hidden md:inline-flex btn-primary text-white text-sm font-semibold px-5 py-2.5 rounded-xl"><span>Download CV ↓</span></a>
+          <button id="menu-btn" class="lg:hidden glass w-11 h-11 rounded-xl flex flex-col items-center justify-center gap-1.5">
+            <span class="w-5 h-0.5 bg-white rounded"></span>
+            <span class="w-5 h-0.5 bg-white rounded"></span>
+            <span class="w-3.5 h-0.5 bg-flame rounded self-start ml-3"></span>
+          </button>
+        </div>
+      </nav>
+      <div id="mobile-menu" class="lg:hidden glass max-w-7xl mx-auto rounded-2xl mt-2 p-5 hidden opacity-0 -translate-y-3">
+        <div class="flex flex-col gap-1 text-gray-300">
+          <a class="py-3 px-4 rounded-xl hover:bg-white/5 transition" href="#home">Home</a>
+          <a class="py-3 px-4 rounded-xl hover:bg-white/5 transition" href="#about">About Me</a>
+          <a class="py-3 px-4 rounded-xl hover:bg-white/5 transition" href="#education">Education & Achievements</a>
+          <a class="py-3 px-4 rounded-xl hover:bg-white/5 transition" href="#skills">Skills & Expertise</a>
+          <a class="py-3 px-4 rounded-xl hover:bg-white/5 transition" href="#experience">Experience & Leadership</a>
+          <a class="py-3 px-4 rounded-xl hover:bg-white/5 transition" href="#projects">Projects & Works</a>
+          <a class="py-3 px-4 rounded-xl hover:bg-white/5 transition" href="#contact">Contact</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="relative z-10">
+
+      <!-- ============================================================ -->
+      <!-- HOME -->
+      <!-- ============================================================ -->
+      <section id="home" class="min-h-screen flex flex-col justify-center pt-36 pb-10 px-6 scroll-mt-24">
+        <div class="max-w-7xl mx-auto w-full grid lg:grid-cols-2 gap-16 items-center">
+          <div class="relative">
+            <svg width="150" height="105" viewBox="0 0 150 105" fill="none" class="absolute -top-12 -left-8 opacity-40 pointer-events-none hidden md:block">
+              <path d="M10 95 C 42 12, 105 12, 140 62" stroke="#ff7a1a" stroke-width="1.5" stroke-dasharray="4 5" />
+              <circle cx="10" cy="95" r="4.5" fill="#0a0805" stroke="#ffb347" stroke-width="1.5" />
+              <circle cx="140" cy="62" r="4.5" fill="#0a0805" stroke="#ffb347" stroke-width="1.5" />
+              <rect x="68" y="22" width="9" height="9" fill="#0a0805" stroke="#ff7a1a" stroke-width="1.5" transform="rotate(15 72 26)" />
+            </svg>
+
+            <div class="reveal badge mb-7">Portfolio © 2026 — Available For Work</div>
+            <h1 class="reveal display text-white leading-[0.95] text-[13vw] sm:text-6xl md:text-7xl xl:text-[92px]">
+              Md. Abdur<br>Bari <span class="gradient-text">Rifat</span>
+            </h1>
+            <div class="reveal mt-6 flex flex-wrap items-center gap-3 text-gray-400 text-sm md:text-base">
+              <span class="text-amberd font-semibold" id="typed-role">Graphic Designer</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-flame"></span>
+              <span>CSE Student</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-amberd"></span>
+              <span>Youth Leader</span>
+            </div>
+            <p class="reveal mt-7 text-gray-400 max-w-lg leading-relaxed">
+              Crafting Visual Stories Through Print & Social Media Design — Blending Creativity, Technology And Leadership To Make A Meaningful Impact.
+            </p>
+            <div class="reveal mt-10 flex flex-wrap gap-4">
+              <a href="#projects" class="hoverable btn-primary text-white font-semibold px-8 py-4 rounded-2xl inline-flex items-center gap-2">
+                <span>Explore My Portfolio →</span>
+              </a>
+              <a href="#contact" class="hoverable btn-outline text-white font-semibold px-8 py-4 rounded-2xl">Let's Connect</a>
+            </div>
+            <div class="reveal mt-12 flex items-center gap-3">
+              <a href="https://www.facebook.com/Md.AbdurBariRifat" target="_blank" class="social-icon glass hoverable" title="Facebook">
+                <svg width="18" height="18" fill="#9c9184" viewBox="0 0 24 24">
+                  <path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z" />
+                </svg>
+              </a>
+              <a href="https://www.instagram.com/md.abdurbaririfat.joy/" target="_blank" class="social-icon glass hoverable" title="Instagram">
+                <svg width="18" height="18" fill="none" stroke="#9c9184" stroke-width="1.8" viewBox="0 0 24 24">
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="1" fill="#9c9184" stroke="none" />
+                </svg>
+              </a>
+              <a href="https://www.threads.com/@md.abdurbaririfat.joy" target="_blank" class="social-icon glass hoverable" title="Threads">
+                <svg width="18" height="18" fill="none" stroke="#9c9184" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path d="M12 3c5 0 9 3.6 9 8.6 0 5.4-4.2 9.4-9.4 9.4-4.3 0-8-2.7-9-6.5" />
+                  <path d="M15.5 10.5c-.8-1.2-2-2-3.5-2-2 0-3.5 1.5-3.5 3.5s1.5 3.5 3.5 3.5c1.8 0 3.2-1.2 3.5-2.8" />
+                </svg>
+              </a>
+              <a href="mailto:md.abdurbaririfat.joy@gmail.com" class="social-icon glass hoverable" title="Email">
+                <svg width="18" height="18" fill="none" stroke="#9c9184" stroke-width="1.8" viewBox="0 0 24 24">
+                  <rect x="3" y="5" width="18" height="14" rx="3" />
+                  <path d="m3 7 9 6 9-6" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Hero Visual : Premium Gradient Frame -->
+          <div class="reveal relative flex justify-center lg:justify-end">
+            <div class="relative tilt" id="hero-card">
+              <div class="absolute -inset-10 rounded-full bg-flame/20 blur-3xl pointer-events-none"></div>
+              <div class="frame-ring float-anim">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiw8-45gdGIDwRf8_-E9bjzuK1GEEWgcExzAKesYNddHh7ke55e4IWENYddgEYL4XreOtpPbv1GYHNfLcAWq9sZZKQAS357S6DBxzgY7CiWyA5GQWh_uu_FX5k8kc3fwBiTd1tAuTZOcrRHIAYloMTMSNUvpmScE-fB8Q_o0Xp8yOe2zU_jge9nUAk2LRk/s800/photo_2026-12-22_04-48-14.jpg" alt="Md. Abdur Bari Rifat" class="w-[290px] md:w-[360px] aspect-[4/5] object-cover" style="border-radius:31px;">
+              </div>
+              <div class="glass rounded-2xl px-5 py-3 absolute -left-4 md:-left-12 top-10 float-anim flex items-center gap-3" style="animation-delay:.7s">
+                <span class="text-xl">🏆</span>
+                <div>
+                  <div class="text-white text-xs font-semibold whitespace-nowrap">Best Youth Volunteer</div>
+                  <div class="text-[10px] text-gray-400">Award 2022 · BRAC</div>
+                </div>
+              </div>
+              <div class="tool-chip absolute -right-3 md:-right-9 top-24 float-anim" style="animation-delay:1.3s"><span style="color:#31A8FF">Ps</span></div>
+              <div class="tool-chip absolute -right-6 md:-right-14 bottom-28 float-anim" style="animation-delay:1.9s"><span style="color:#FF9A00">Ai</span></div>
+              <div class="glass rounded-full px-5 py-2.5 absolute left-1/2 -translate-x-1/2 -bottom-5 float-anim flex items-center gap-2.5 whitespace-nowrap" style="animation-delay:2.5s">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="text-xs text-gray-200">Open For Creative Work</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Marquee -->
+        <div class="mt-24 overflow-hidden opacity-60 select-none" style="mask-image:linear-gradient(90deg,transparent,black 15%,black 85%,transparent)">
+          <div class="marquee-track display text-2xl md:text-4xl">
+            <div class="flex items-center gap-10 pr-10">
+              <span class="stroke-text">Graphic Design</span><span class="text-flame">✦</span>
+              <span class="stroke-orange">Social Media</span><span class="text-amberd">✦</span>
+              <span class="stroke-text">Print Design</span><span class="text-flame">✦</span>
+              <span class="stroke-orange">Branding</span><span class="text-amberd">✦</span>
+              <span class="stroke-text">Visual Communication</span><span class="text-flame">✦</span>
+            </div>
+            <div class="flex items-center gap-10 pr-10">
+              <span class="stroke-text">Graphic Design</span><span class="text-flame">✦</span>
+              <span class="stroke-orange">Social Media</span><span class="text-amberd">✦</span>
+              <span class="stroke-text">Print Design</span><span class="text-flame">✦</span>
+              <span class="stroke-orange">Branding</span><span class="text-amberd">✦</span>
+              <span class="stroke-text">Visual Communication</span><span class="text-flame">✦</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- ABOUT -->
+      <!-- ============================================================ -->
+      <section id="about" class="py-28 px-6 relative overflow-hidden scroll-mt-16">
+        <div class="max-w-6xl mx-auto relative">
+          <div class="relative mb-14">
+            <span class="echo display stroke-text">About</span>
+            <div class="relative z-10">
+              <div class="reveal badge mb-5">About Me</div>
+              <h2 class="reveal display text-4xl md:text-6xl text-white">A Little <span class="gradient-text">About Me</span></h2>
+            </div>
+          </div>
+
+          <div class="grid lg:grid-cols-5 gap-10 items-start">
+            <div class="lg:col-span-2 reveal">
+              <div class="frame-ring tilt" style="border-radius:30px;">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh9LSs5Bapb0sNOjEjX0nfURccTosABzevUixTH-cuQezSbl4ntG4T3_AhfshJE8iKBAT0bZgRcw0kuNOgVVjfV3ysTs5uU-LjUV7ATf8pHKHX5kIVNSDijTJYiEwuAPXGOk1r8hCSFM0A_YEjWT5Hd3NBjyDxQrwX-W9TDf5A-ag887GGMkfzyI8BS0GU/s800/photo_2026-12-22_04-48-23%20(2).jpg" alt="Abdur Bari" class="w-full aspect-[4/5] object-cover" style="border-radius:27px;">
+              </div>
+              <div class="glass rounded-2xl mt-5 px-6 py-4 flex items-center gap-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="text-sm text-gray-300">Open To Creative Opportunities</span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-3 space-y-6">
+              <div class="reveal glass glass-hover rounded-3xl p-8">
+                <p class="text-gray-300 leading-relaxed text-lg">
+                  I'm <span class="text-white font-semibold">Abdur Bari</span>, a Computer Science and Engineering student at <span class="text-amberd font-semibold">AIUB</span> with a strong interest in technology, graphic design and creative communication.
+                </p>
+              </div>
+              <div class="reveal glass glass-hover rounded-3xl p-8">
+                <p class="text-gray-300 leading-relaxed">
+                  I have professional experience in graphic design, creating visual content, promotional materials, social media creatives and branding-related designs. Alongside my professional journey, I actively engage in youth leadership and volunteering activities.
+                </p>
+              </div>
+              <div class="reveal glass glass-hover rounded-3xl p-8 border-l-4" style="border-left-color:var(--orange)">
+                <p class="text-gray-300 leading-relaxed italic">
+                  "I believe in continuous learning, creativity, collaboration and using my skills to make a meaningful impact."
+                </p>
+              </div>
+              <div class="grid sm:grid-cols-3 gap-4">
+                <div class="reveal glass glass-hover rounded-2xl p-5 text-center">
+                  <div class="text-2xl mb-2">🎨</div>
+                  <div class="text-white font-semibold text-sm">Design Passion</div>
+                  <div class="text-gray-500 text-xs mt-1">Print & Social Media</div>
+                </div>
+                <div class="reveal glass glass-hover rounded-2xl p-5 text-center">
+                  <div class="text-2xl mb-2">💻</div>
+                  <div class="text-white font-semibold text-sm">Tech Mindset</div>
+                  <div class="text-gray-500 text-xs mt-1">CSE + E-Commerce</div>
+                </div>
+                <div class="reveal glass glass-hover rounded-2xl p-5 text-center">
+                  <div class="text-2xl mb-2">🤝</div>
+                  <div class="text-white font-semibold text-sm">Leadership</div>
+                  <div class="text-gray-500 text-xs mt-1">Youth & Volunteering</div>
+                </div>
+              </div>
+              <div class="reveal flex flex-wrap gap-4 pt-2">
+                <a href="https://drive.google.com/file/d/1PU9-XGRRy2I8SzRUp9ngL9DNm6byI1og/view?usp=sharing" target="_blank" class="hoverable btn-primary text-white font-semibold px-7 py-3.5 rounded-2xl"><span>Download My CV ↓</span></a>
+                <a href="#experience" class="hoverable btn-outline text-white font-semibold px-7 py-3.5 rounded-2xl">My Journey →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- EDUCATION -->
+      <!-- ============================================================ -->
+      <section id="education" class="py-28 px-6 relative overflow-hidden scroll-mt-16">
+        <div class="max-w-6xl mx-auto relative">
+          <div class="relative mb-12">
+            <span class="echo display stroke-text">Study</span>
+            <div class="relative z-10">
+              <div class="reveal badge mb-5">My Background</div>
+              <h2 class="reveal display text-4xl md:text-6xl text-white">Education & <span class="gradient-text">Achievements</span></h2>
+            </div>
+          </div>
+
+          <div class="reveal flex flex-wrap gap-3">
+            <button class="tab-btn active glass px-6 py-3 rounded-2xl text-sm font-semibold text-gray-300" data-tab="academic">🎓 Academic</button>
+            <button class="tab-btn glass px-6 py-3 rounded-2xl text-sm font-semibold text-gray-300" data-tab="awards">🏆 Awards</button>
+            <button class="tab-btn glass px-6 py-3 rounded-2xl text-sm font-semibold text-gray-300" data-tab="training">📜 Training</button>
+          </div>
+
+          <div id="tab-academic" class="tab-content mt-10 grid md:grid-cols-2 gap-6">
+            <div class="glass glass-hover rounded-3xl p-8 md:col-span-2 relative overflow-hidden">
+              <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-flame/20 blur-3xl"></div>
+              <div class="flex items-start justify-between flex-wrap gap-3">
+                <div>
+                  <div class="text-xs tracking-widest uppercase text-amberd mb-2">Currently Studying</div>
+                  <h3 class="display text-white text-xl md:text-2xl">Bachelor Of Science In Computer Science & Engineering (CSE)</h3>
+                  <p class="text-gray-400 mt-2">American International University-Bangladesh (AIUB)</p>
+                </div>
+                <span class="glass px-4 py-2 rounded-xl text-xs font-semibold text-emerald-300">● Ongoing</span>
+              </div>
+            </div>
+            <div class="glass glass-hover rounded-3xl p-8">
+              <div class="text-xs tracking-widest uppercase text-flame mb-2">HSC · 2021–2022</div>
+              <h3 class="display text-white text-lg">Higher Secondary Certificate</h3>
+              <p class="text-gray-400 mt-2 text-sm">Joypurhat Government College</p>
+              <div class="mt-5 inline-flex items-center gap-2 glass px-4 py-2 rounded-xl">
+                <span class="text-xs text-gray-400">GPA</span>
+                <span class="display gradient-text text-lg">4.58</span>
+              </div>
+            </div>
+            <div class="glass glass-hover rounded-3xl p-8">
+              <div class="text-xs tracking-widest uppercase text-flame mb-2">SSC · 2019–2020</div>
+              <h3 class="display text-white text-lg">Secondary School Certificate</h3>
+              <p class="text-gray-400 mt-2 text-sm">R.B. Government High School, Joypurhat</p>
+              <div class="mt-5 inline-flex items-center gap-2 glass px-4 py-2 rounded-xl">
+                <span class="text-xs text-gray-400">GPA</span>
+                <span class="display gradient-text text-lg">5.00</span>
+              </div>
+            </div>
+            <div class="glass glass-hover rounded-3xl p-8">
+              <div class="text-xs tracking-widest uppercase text-flame mb-2">JSC · 2016–2017</div>
+              <h3 class="display text-white text-lg">Junior School Certificate</h3>
+              <p class="text-gray-400 mt-2 text-sm">R.B. Government High School, Joypurhat</p>
+              <div class="mt-5 inline-flex items-center gap-2 glass px-4 py-2 rounded-xl">
+                <span class="text-xs text-gray-400">GPA</span>
+                <span class="display gradient-text text-lg">5.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="tab-awards" class="tab-content hidden mt-10 grid md:grid-cols-2 gap-6">
+            <div class="glass glass-hover rounded-3xl p-8 flex gap-6 items-start">
+              <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh7N-LO-vqRXb3RkaAihHLR61EMaNPJpQFLqzoew0M0VYonYDSsXQnIoE8-a8isUX3dpOk6Uo5T6I3STIiTqfZr0h6Pj4HQk2FGOfjkKa_WRCnUb9WEkfsdfoFAFZFqgDhFKB0hOXxPrPZFl6BfXK19HxUApNgJIQb57Sa2bX3UBhI9ADAObYZjq7n7W08/s600/image.png" alt="Best Youth Volunteer Award" class="w-28 md:w-32 rounded-2xl object-cover shrink-0 border border-white/10">
+              <div>
+                <div class="w-11 h-11 rounded-2xl bg-amberd/20 flex items-center justify-center text-xl mb-3">🥇</div>
+                <h3 class="display text-white text-lg">Best Youth Volunteer Award 2022</h3>
+                <p class="text-amberd text-sm mt-1">BRAC — RHRM-2 Project</p>
+                <p class="text-gray-500 mt-3 text-sm leading-relaxed">Recognized For Outstanding Contribution And Dedication As A Youth Leader In Community Health Initiatives.</p>
+              </div>
+            </div>
+            <div class="glass glass-hover rounded-3xl p-8">
+              <div class="w-11 h-11 rounded-2xl bg-flame/20 flex items-center justify-center text-xl mb-4">📜</div>
+              <h3 class="display text-white text-lg">Certificates & Recognition</h3>
+              <ul class="mt-4 space-y-3 text-sm text-gray-400">
+                <li class="flex gap-3"><span class="text-flame">✦</span> Certificates Of Participation And Contribution In Various UNYSAB Events.</li>
+                <li class="flex gap-3"><span class="text-amberd">✦</span> Certificates Received Through AIUB English Club Activities.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div id="tab-training" class="tab-content hidden mt-10">
+            <div class="glass glass-hover rounded-3xl p-8 md:p-10 flex flex-col md:flex-row md:items-center gap-8">
+              <div class="w-16 h-16 shrink-0 rounded-2xl bg-gradient-to-br from-flame to-amberd flex items-center justify-center text-3xl">💻</div>
+              <div>
+                <div class="text-xs tracking-widest uppercase text-amberd mb-2">Bangladesh Technical Education Board (BTEB)</div>
+                <h3 class="display text-white text-xl md:text-2xl">Computer Training Certification</h3>
+                <p class="text-gray-400 mt-2">Six-Month Computer Training Programme — Covering Essential Digital Literacy, Office Productivity And Applied Computer Skills.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SKILLS -->
+      <!-- ============================================================ -->
+      <section id="skills" class="py-28 px-6 relative overflow-hidden scroll-mt-16">
+        <div class="max-w-6xl mx-auto relative">
+          <div class="relative mb-14">
+            <span class="echo display stroke-text">Skills</span>
+            <div class="relative z-10">
+              <div class="reveal badge mb-5">What I Do Best</div>
+              <h2 class="reveal display text-4xl md:text-6xl text-white">My Core <span class="gradient-text">Expertise</span></h2>
+            </div>
+          </div>
+
+          <div class="grid lg:grid-cols-2 gap-8">
+            <div class="reveal glass rounded-3xl p-8 md:p-10">
+              <div class="flex items-center gap-4 mb-8">
+                <div class="w-12 h-12 rounded-2xl bg-flame/20 flex items-center justify-center text-2xl">🎨</div>
+                <h3 class="display text-white text-2xl">Graphic Design</h3>
+              </div>
+              <div class="space-y-6">
+                <div>
+                  <div class="flex justify-between text-sm mb-2"><span class="text-gray-200">Adobe Photoshop</span><span class="text-amberd font-semibold">95%</span></div>
+                  <div class="skill-bar">
+                    <div class="skill-fill" data-width="95"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-sm mb-2"><span class="text-gray-200">Adobe Illustrator</span><span class="text-amberd font-semibold">90%</span></div>
+                  <div class="skill-bar">
+                    <div class="skill-fill" data-width="90"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-sm mb-2"><span class="text-gray-200">Social Media Design</span><span class="text-amberd font-semibold">96%</span></div>
+                  <div class="skill-bar">
+                    <div class="skill-fill" data-width="96"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-sm mb-2"><span class="text-gray-200">Promotional & Print Design</span><span class="text-amberd font-semibold">92%</span></div>
+                  <div class="skill-bar">
+                    <div class="skill-fill" data-width="92"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-sm mb-2"><span class="text-gray-200">Visual Communication</span><span class="text-amberd font-semibold">90%</span></div>
+                  <div class="skill-bar">
+                    <div class="skill-fill" data-width="90"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-8">
+              <div class="reveal glass glass-hover rounded-3xl p-8">
+                <div class="flex items-center gap-4 mb-6">
+                  <div class="w-12 h-12 rounded-2xl bg-amberd/20 flex items-center justify-center text-2xl">⚙️</div>
+                  <h3 class="display text-white text-xl">Technical & Digital Skills</h3>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                  <span class="glass px-4 py-2.5 rounded-xl text-sm text-gray-200">Microsoft Office</span>
+                  <span class="glass px-4 py-2.5 rounded-xl text-sm text-gray-200">E-Commerce Operations</span>
+                  <span class="glass px-4 py-2.5 rounded-xl text-sm text-gray-200">Website Backend Management</span>
+                </div>
+              </div>
+              <div class="reveal glass glass-hover rounded-3xl p-8">
+                <div class="flex items-center gap-4 mb-6">
+                  <div class="w-12 h-12 rounded-2xl bg-flame/20 flex items-center justify-center text-2xl">🚀</div>
+                  <h3 class="display text-white text-xl">Professional Skills</h3>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                  <span class="glass px-4 py-2.5 rounded-xl text-sm text-gray-200">Communication</span>
+                  <span class="glass px-4 py-2.5 rounded-xl text-sm text-gray-200">Creative Thinking</span>
+                  <span class="glass px-4 py-2.5 rounded-xl text-sm text-gray-200">Teamwork</span>
+                  <span class="glass px-4 py-2.5 rounded-xl text-sm text-gray-200">Leadership</span>
+                  <span class="glass px-4 py-2.5 rounded-xl text-sm text-gray-200">Adaptability</span>
+                </div>
+              </div>
+              <div class="reveal grid grid-cols-3 gap-4">
+                <div class="glass rounded-2xl p-5 text-center">
+                  <div class="display text-2xl md:text-3xl gradient-text counter" data-target="3">0</div>
+                  <div class="text-[10px] md:text-xs text-gray-400 mt-1">Years Experience</div>
+                </div>
+                <div class="glass rounded-2xl p-5 text-center">
+                  <div class="display text-2xl md:text-3xl gradient-text counter" data-target="27">0</div>
+                  <div class="text-[10px] md:text-xs text-gray-400 mt-1">Featured Works</div>
+                </div>
+                <div class="glass rounded-2xl p-5 text-center">
+                  <div class="display text-2xl md:text-3xl gradient-text counter" data-target="6">0</div>
+                  <div class="text-[10px] md:text-xs text-gray-400 mt-1">Organizations</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- EXPERIENCE -->
+      <!-- ============================================================ -->
+      <section id="experience" class="py-28 px-6 relative overflow-hidden scroll-mt-16">
+        <div class="max-w-6xl mx-auto relative">
+          <div class="relative mb-14">
+            <span class="echo display stroke-text">Career</span>
+            <div class="relative z-10">
+              <div class="reveal badge mb-5">Career & Community</div>
+              <h2 class="reveal display text-4xl md:text-6xl text-white">Experience & <span class="gradient-text">Leadership</span></h2>
+            </div>
+          </div>
+
+          <div class="grid lg:grid-cols-2 gap-12">
+            <!-- Professional Timeline -->
+            <div>
+              <h3 class="reveal display text-white text-2xl mb-8 flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-flame/20 flex items-center justify-center text-lg">💼</span> Professional Experience
+              </h3>
+              <div class="relative pl-10">
+                <div class="timeline-line"></div>
+
+                <div class="reveal relative mb-8">
+                  <div class="timeline-dot" style="left:-40px"></div>
+                  <div class="glass glass-hover rounded-3xl overflow-hidden">
+                    <div class="photo-box">
+                      <div class="photo-blur" style="background-image:url('https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEha5sVmvxg_KeNlBLWJBOJBh_shvzqr85z-07Prdmq8H5W2iSqf-b45MTAPllK41Vs6rhyyBaZ0WzL2Ak0IRsPFSPPp5Vbp3ApJ2uFgEuMrYMTgNfs3WPKg9KUi1KECtAuCiWcz_i-JF2j7QwW1VWdxlNLJ3WterfF0IxBn6E9mf60INGEdTRi31NNoMrc/s320/WhatsApp%20Image%202026-06-14%20at%206.54.21%20AM.jpeg')"></div>
+                      <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEha5sVmvxg_KeNlBLWJBOJBh_shvzqr85z-07Prdmq8H5W2iSqf-b45MTAPllK41Vs6rhyyBaZ0WzL2Ak0IRsPFSPPp5Vbp3ApJ2uFgEuMrYMTgNfs3WPKg9KUi1KECtAuCiWcz_i-JF2j7QwW1VWdxlNLJ3WterfF0IxBn6E9mf60INGEdTRi31NNoMrc/s800/WhatsApp%20Image%202026-06-14%20at%206.54.21%20AM.jpeg" alt="Graphic Designer Executive" class="photo-img">
+                    </div>
+                    <div class="p-7">
+                      <span class="text-[11px] tracking-widest uppercase text-amberd">October 2025 – May 2026</span>
+                      <h4 class="display text-white text-lg mt-2">Graphic Designer, Executive</h4>
+                      <p class="text-flame text-sm mt-1">Wholesale Club Ltd. (A Sister Concern Of Jamuna Group)</p>
+                      <p class="text-gray-500 text-xs mt-1">E-Commerce & Digital Marketing Department</p>
+                      <ul class="mt-4 space-y-2.5 text-sm text-gray-400">
+                        <li class="flex gap-3"><span class="text-flame mt-0.5">✦</span> Designed social media creatives and promotional advertisements.</li>
+                        <li class="flex gap-3"><span class="text-flame mt-0.5">✦</span> Created product visuals, newspaper advertisements and leaflets.</li>
+                        <li class="flex gap-3"><span class="text-flame mt-0.5">✦</span> Supported the department's digital and offline promotional activities.</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="reveal relative">
+                  <div class="timeline-dot" style="left:-40px; border-color:var(--amber)"></div>
+                  <div class="glass glass-hover rounded-3xl overflow-hidden">
+                    <div class="photo-box">
+                      <div class="photo-blur" style="background-image:url('https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg81eTuAFULnzrMoalzbIat1Sy-IrlNNQjvtfrkf515zYpDsVPrgDa4qqZgL9b6-E73yfX9hh9FVnbkyknOgEjSryn-7Rl-6EcmNtUx9iQVSZKpsGg1gFzkSEm2dt-MSDtCbtFYWtRJxsqvLN47QRRHZeaI7GaMsDfw1HYikn1BoCVS7Uz5HWo6JUJ1YTY/s320/photo_2026-12-22_04-47-15.jpg')"></div>
+                      <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg81eTuAFULnzrMoalzbIat1Sy-IrlNNQjvtfrkf515zYpDsVPrgDa4qqZgL9b6-E73yfX9hh9FVnbkyknOgEjSryn-7Rl-6EcmNtUx9iQVSZKpsGg1gFzkSEm2dt-MSDtCbtFYWtRJxsqvLN47QRRHZeaI7GaMsDfw1HYikn1BoCVS7Uz5HWo6JUJ1YTY/s800/photo_2026-12-22_04-47-15.jpg" alt="Inventory Receiver" class="photo-img">
+                    </div>
+                    <div class="p-7">
+                      <span class="text-[11px] tracking-widest uppercase text-amberd">September 2024 – September 2025</span>
+                      <h4 class="display text-white text-lg mt-2">Inventory Receiver</h4>
+                      <p class="text-flame text-sm mt-1">Wholesale Club Ltd. (A Sister Concern Of Jamuna Group)</p>
+                      <p class="text-gray-500 text-xs mt-1">E-Commerce & Digital Marketing Department</p>
+                      <ul class="mt-4 space-y-2.5 text-sm text-gray-400">
+                        <li class="flex gap-3"><span class="text-amberd mt-0.5">✦</span> Managed e-commerce inventory and product updates.</li>
+                        <li class="flex gap-3"><span class="text-amberd mt-0.5">✦</span> Worked with website backend operations.</li>
+                        <li class="flex gap-3"><span class="text-amberd mt-0.5">✦</span> Supported online orders, delivery processing and customer service.</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Leadership -->
+            <div>
+              <h3 class="reveal display text-white text-2xl mb-8 flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-amberd/20 flex items-center justify-center text-lg">🌟</span> Leadership & Volunteering
+              </h3>
+              <div class="space-y-5">
+                <div class="reveal glass glass-hover rounded-3xl overflow-hidden border-l-4" style="border-left-color:var(--orange)">
+                  <div class="photo-box" style="height:220px;">
+                    <div class="photo-blur" style="background-image:url('https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjzDVb72PSlK8zRu86Al3Esc18DwOL0qBigI-ucZT5POogKfRlmdQTlibXC3K_DMAGwKpb6tkhcxu6tDWYbbsiIturs6pgbUI4D8luomdwQNr7XZSeE-qJy-UqClX_rHuknqys9IoDJzgn1ykWZY5nx_yMlwrqruafUEaSWq6D9Acm1UYq8YdPwSD1Svdo/s400/image.png')"></div>
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjzDVb72PSlK8zRu86Al3Esc18DwOL0qBigI-ucZT5POogKfRlmdQTlibXC3K_DMAGwKpb6tkhcxu6tDWYbbsiIturs6pgbUI4D8luomdwQNr7XZSeE-qJy-UqClX_rHuknqys9IoDJzgn1ykWZY5nx_yMlwrqruafUEaSWq6D9Acm1UYq8YdPwSD1Svdo/s1200/image.png" alt="UNYSAB" class="photo-img">
+                  </div>
+                  <div class="p-7">
+                    <div class="flex items-start justify-between gap-3 flex-wrap">
+                      <div>
+                        <h4 class="display text-white">Assistant Secretary, Creative & Graphics</h4>
+                        <p class="text-flame text-sm mt-1">United Nations Youth and Students Association of Bangladesh (UNYSAB)</p>
+                      </div>
+                      <span class="glass px-3 py-1.5 rounded-lg text-[10px] font-semibold text-emerald-300 shrink-0">2026–2027</span>
+                    </div>
+                    <ul class="mt-3 space-y-2 text-sm text-gray-400">
+                      <li class="flex gap-3"><span class="text-flame">✦</span> Supporting creative and graphic design activities.</li>
+                      <li class="flex gap-3"><span class="text-flame">✦</span> Contributing to event branding and visual communication.</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="reveal glass glass-hover rounded-3xl overflow-hidden border-l-4" style="border-left-color:var(--amber)">
+                  <div class="photo-box" style="height:220px;">
+                    <div class="photo-blur" style="background-image:url('https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh4xVupQaHe6EgGL2a4UuxrrwGxtWyfYk5a0W1iXs4_8yT3dbqfVGzD4qx9wRxPtOi8XA15EX6YibvpMwd7Rvc3O2iE0LEeEEJWRQZy0EygR_nU6JDXgMqeJT7f2X8aS85uBU90mQNFy6KsUuTnPNiF45cxATCR86-wObKSJ_YmlIIMEJdaCteugvYwOTg/s400/image.png')"></div>
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh4xVupQaHe6EgGL2a4UuxrrwGxtWyfYk5a0W1iXs4_8yT3dbqfVGzD4qx9wRxPtOi8XA15EX6YibvpMwd7Rvc3O2iE0LEeEEJWRQZy0EygR_nU6JDXgMqeJT7f2X8aS85uBU90mQNFy6KsUuTnPNiF45cxATCR86-wObKSJ_YmlIIMEJdaCteugvYwOTg/s1200/image.png" alt="AIUB English Club" class="photo-img">
+                  </div>
+                  <div class="p-7">
+                    <h4 class="display text-white">Graphic Designer</h4>
+                    <p class="text-flame text-sm mt-1">AIUB English Club</p>
+                    <ul class="mt-3 space-y-2 text-sm text-gray-400">
+                      <li class="flex gap-3"><span class="text-amberd">✦</span> Supporting the club's creative and visual communication activities.</li>
+                      <li class="flex gap-3"><span class="text-amberd">✦</span> Working on graphic design materials for club activities and initiatives.</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="reveal glass glass-hover rounded-3xl p-7">
+                  <h4 class="display text-gray-300 mb-4" style="font-size:12px; letter-spacing:2px;">Previous Engagements</h4>
+                  <div class="space-y-4 text-sm">
+                    <div class="flex justify-between items-start gap-4 pb-4 border-b border-white/5">
+                      <div><span class="text-gray-200 font-medium">Former Youth Leader</span>
+                        <p class="text-gray-500 text-xs mt-0.5">BRAC — RHRM-2 Project</p>
+                      </div>
+                      <span class="text-xs text-gray-500 shrink-0">2022</span>
+                    </div>
+                    <div class="pb-4 border-b border-white/5"><span class="text-gray-200 font-medium">Former General Member</span>
+                      <p class="text-gray-500 text-xs mt-0.5">Volunteer For Bangladesh — JAAGO Foundation</p>
+                    </div>
+                    <div class="pb-4 border-b border-white/5"><span class="text-gray-200 font-medium">Former Member</span>
+                      <p class="text-gray-500 text-xs mt-0.5">Joypurhat District Citizens Alliance — DASCOH Foundation</p>
+                    </div>
+                    <div><span class="text-gray-200 font-medium">Former Team Member</span>
+                      <p class="text-gray-500 text-xs mt-0.5">Club-109 — National Women's Organization, Ministry Of Women And Children Affairs</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- PROJECTS -->
+      <!-- ============================================================ -->
+      <section id="projects" class="py-28 px-6 relative overflow-hidden scroll-mt-16">
+        <div class="max-w-7xl mx-auto relative">
+          <div class="relative mb-12">
+            <span class="echo display stroke-text">Works</span>
+            <div class="relative z-10 flex flex-wrap items-end justify-between gap-6">
+              <div>
+                <div class="reveal badge mb-5">Portfolio</div>
+                <h2 class="reveal display text-4xl md:text-6xl text-white">Selected <span class="gradient-text">Works</span></h2>
+                <p class="reveal text-gray-400 mt-5 max-w-xl">A Showcase Of My Graphic Design Projects, Promotional Creatives, Event Branding And Other Creative Works.</p>
+              </div>
+              <div class="reveal glass rounded-2xl px-6 py-4 text-center shrink-0">
+                <div class="display text-2xl gradient-text" id="work-count">27</div>
+                <div class="text-[10px] text-gray-400 tracking-widest uppercase">Works</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal flex flex-wrap gap-3" id="filters">
+            <button class="filter-btn active glass px-5 py-2.5 rounded-xl text-sm font-semibold text-gray-300" data-filter="all">All Works</button>
+            <button class="filter-btn glass px-5 py-2.5 rounded-xl text-sm font-semibold text-gray-300" data-filter="product">Product Design</button>
+            <button class="filter-btn glass px-5 py-2.5 rounded-xl text-sm font-semibold text-gray-300" data-filter="engagement">Engagement Post</button>
+            <button class="filter-btn glass px-5 py-2.5 rounded-xl text-sm font-semibold text-gray-300" data-filter="organization">Organization Social Media</button>
+            <button class="filter-btn glass px-5 py-2.5 rounded-xl text-sm font-semibold text-gray-300" data-filter="banner">Banner & Printing</button>
+            <button class="filter-btn glass px-5 py-2.5 rounded-xl text-sm font-semibold text-gray-300" data-filter="news">News Portal</button>
+          </div>
+
+          <div id="gallery" class="columns-1 sm:columns-2 lg:columns-3 gap-5 mt-10"></div>
+
+          <div class="reveal text-center mt-10">
+            <a href="#contact" class="hoverable btn-primary text-white font-semibold px-8 py-4 rounded-2xl inline-flex"><span>Work With Me →</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- CONTACT -->
+      <!-- ============================================================ -->
+      <section id="contact" class="py-28 px-6 relative overflow-hidden scroll-mt-16">
+        <div class="max-w-6xl mx-auto relative">
+          <div class="relative mb-14">
+            <span class="echo display stroke-text">Hello</span>
+            <div class="relative z-10">
+              <div class="reveal badge mb-5">Get In Touch</div>
+              <h2 class="reveal display text-4xl md:text-6xl text-white">Let's <span class="gradient-text">Connect</span></h2>
+              <p class="reveal text-gray-400 mt-5 max-w-xl">Open To Learning, Collaboration, Creative Opportunities And Meaningful Professional Connections.</p>
+            </div>
+          </div>
+
+          <div class="grid lg:grid-cols-2 gap-10">
+            <div class="space-y-5">
+              <div class="reveal glass glass-hover rounded-3xl p-7 flex items-center gap-5">
+                <div class="w-14 h-14 shrink-0 rounded-2xl bg-flame/20 flex items-center justify-center text-2xl">👤</div>
+                <div>
+                  <div class="text-xs text-gray-500 tracking-widest uppercase mb-1">Name</div>
+                  <div class="text-white font-semibold">Md. Abdur Bari Rifat</div>
+                </div>
+              </div>
+              <a href="tel:+8801522101423" class="hoverable reveal glass glass-hover rounded-3xl p-7 flex items-center gap-5 block">
+                <div class="w-14 h-14 shrink-0 rounded-2xl bg-amberd/20 flex items-center justify-center text-2xl">📞</div>
+                <div>
+                  <div class="text-xs text-gray-500 tracking-widest uppercase mb-1">Phone</div>
+                  <div class="text-white font-semibold">01522101423</div>
+                </div>
+              </a>
+              <a href="mailto:md.abdurbaririfat.joy@gmail.com" class="hoverable reveal glass glass-hover rounded-3xl p-7 flex items-center gap-5 block">
+                <div class="w-14 h-14 shrink-0 rounded-2xl bg-flame/20 flex items-center justify-center text-2xl">✉️</div>
+                <div class="min-w-0">
+                  <div class="text-xs text-gray-500 tracking-widest uppercase mb-1">Email</div>
+                  <div class="text-white font-semibold text-sm break-all">md.abdurbaririfat.joy@gmail.com</div>
+                </div>
+              </a>
+              <div class="reveal glass glass-hover rounded-3xl p-7 flex items-center gap-5">
+                <div class="w-14 h-14 shrink-0 rounded-2xl bg-amberd/20 flex items-center justify-center text-2xl">📍</div>
+                <div>
+                  <div class="text-xs text-gray-500 tracking-widest uppercase mb-1">Location</div>
+                  <div class="text-white font-semibold">Joypurhat-5900, Bangladesh</div>
+                </div>
+              </div>
+              <div class="reveal pt-3">
+                <div class="text-xs text-gray-500 tracking-widest uppercase mb-4">Follow Me</div>
+                <div class="flex gap-3">
+                  <a href="https://www.facebook.com/Md.AbdurBariRifat" target="_blank" class="social-icon glass hoverable" title="Facebook">
+                    <svg width="20" height="20" fill="#9c9184" viewBox="0 0 24 24">
+                      <path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z" />
+                    </svg>
+                  </a>
+                  <a href="https://www.instagram.com/md.abdurbaririfat.joy/" target="_blank" class="social-icon glass hoverable" title="Instagram">
+                    <svg width="20" height="20" fill="none" stroke="#9c9184" stroke-width="1.8" viewBox="0 0 24 24">
+                      <rect x="3" y="3" width="18" height="18" rx="5" />
+                      <circle cx="12" cy="12" r="4" />
+                      <circle cx="17.5" cy="6.5" r="1" fill="#9c9184" stroke="none" />
+                    </svg>
+                  </a>
+                  <a href="https://www.threads.com/@md.abdurbaririfat.joy" target="_blank" class="social-icon glass hoverable" title="Threads">
+                    <svg width="20" height="20" fill="none" stroke="#9c9184" stroke-width="1.8" viewBox="0 0 24 24">
+                      <path d="M12 3c5 0 9 3.6 9 8.6 0 5.4-4.2 9.4-9.4 9.4-4.3 0-8-2.7-9-6.5" />
+                      <path d="M15.5 10.5c-.8-1.2-2-2-3.5-2-2 0-3.5 1.5-3.5 3.5s1.5 3.5 3.5 3.5c1.8 0 3.2-1.2 3.5-2.8" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="reveal glass rounded-3xl p-8 md:p-10">
+              <h3 class="display text-white text-2xl mb-2">Send A Message</h3>
+              <p class="text-gray-500 text-sm mb-8">I'll Get Back To You As Soon As Possible.</p>
+              <form id="contact-form" class="space-y-5">
+                <div>
+                  <label class="text-xs text-gray-400 tracking-wide block mb-2">Your Name</label>
+                  <input type="text" required placeholder="John Doe" class="w-full glass rounded-xl px-5 py-3.5 text-sm text-white placeholder-gray-600 bg-transparent border border-white/10">
+                </div>
+                <div>
+                  <label class="text-xs text-gray-400 tracking-wide block mb-2">Your Email</label>
+                  <input type="email" required placeholder="you@example.com" class="w-full glass rounded-xl px-5 py-3.5 text-sm text-white placeholder-gray-600 bg-transparent border border-white/10">
+                </div>
+                <div>
+                  <label class="text-xs text-gray-400 tracking-wide block mb-2">Message</label>
+                  <textarea required rows="4" placeholder="Tell me about your project..." class="w-full glass rounded-xl px-5 py-3.5 text-sm text-white placeholder-gray-600 bg-transparent border border-white/10 resize-none"></textarea>
+                </div>
+                <button type="submit" class="hoverable btn-primary w-full text-white font-semibold py-4 rounded-2xl"><span id="submit-text">Send Message ✦</span></button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ======= FOOTER ======= -->
+    <footer class="relative z-10 border-t border-white/5 px-6 py-10">
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-5">
+        <div class="flex items-center gap-3">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgiPmlWoBCEou9oumYPFf436qdUmeURKeDi5wPWH2dbpWwcAvchBLJtebTn_S7gzcB68y8EBKznbxb8R5eGWVdjMHMX_Ec0mps7ujK4CfQK0-DmQV-I7h8AQi3uRo-JFfqPAL9HSrPIjvxwlrwzqER2DkbzO26krUTtbT9je2Rex_Q3dXvC8p_xWHNxw6M/s400/Md.%20Abdur%20Bari%20Rifat%20(121.92%20x%2079.2788%20cm)%20(3).png" alt="ABR" class="logo-img h-10 w-auto">
+          <span class="text-gray-400 text-sm">© 2026 Md. Abdur Bari Rifat. All Rights Reserved.</span>
+        </div>
+        <div class="text-gray-600 text-xs tracking-widest uppercase">Designed With <span class="text-flame">♥</span> In Bangladesh</div>
+      </div>
+    </footer>
+
+    <!-- ======= LIGHTBOX ======= -->
+    <div id="lightbox">
+      <div class="lb-backdrop" id="lb-backdrop"></div>
+      <button class="lb-btn absolute top-6 right-6 z-20" id="lb-close">✕</button>
+      <button class="lb-btn absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-20" id="lb-prev">‹</button>
+      <button class="lb-btn absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-20" id="lb-next">›</button>
+      <div class="relative z-10 flex flex-col items-center gap-4 px-4">
+        <img id="lb-img" src="" alt="Work Preview">
+        <div class="glass rounded-xl px-5 py-2.5 text-sm text-gray-200 flex items-center gap-4">
+          <span id="lb-caption" class="font-semibold"></span>
+          <span class="text-gray-500">|</span>
+          <span id="lb-counter" class="text-amberd"></span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    /* ============ PRELOADER ============ */
+    window.addEventListener('load', () => {
+      gsap.to('#preloader', {
+        opacity: 0,
+        duration: .7,
+        delay: .8,
+        ease: 'power2.out',
+        onComplete: () => document.getElementById('preloader').style.display = 'none'
+      });
+    });
+
+    /* ============ SCROLL PROGRESS ============ */
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const p = h.scrollTop / (h.scrollHeight - h.clientHeight);
+      document.getElementById('progress').style.transform = `scaleX(${p})`;
+    }, {
+      passive: true
+    });
+
+    /* ============ CURSOR ============ */
+    const dot = document.querySelector('.cursor-dot'),
+      ring = document.querySelector('.cursor-ring');
+    let mx = 0,
+      my = 0,
+      rx = 0,
+      ry = 0;
+    window.addEventListener('mousemove', e => {
+      mx = e.clientX;
+      my = e.clientY;
+    });
+    (function loop() {
+      rx += (mx - rx) * .16;
+      ry += (my - ry) * .16;
+      dot.style.transform = `translate(${mx}px,${my}px) translate(-50%,-50%)`;
+      ring.style.transform = `translate(${rx}px,${ry}px) translate(-50%,-50%)`;
+      requestAnimationFrame(loop);
+    })();
+
+    function bindCursor() {
+      document.querySelectorAll('a,button,.hoverable,input,textarea,.g-item').forEach(el => {
+        el.onmouseenter = () => ring.classList.add('hovering');
+        el.onmouseleave = () => ring.classList.remove('hovering');
+      });
+    }
+    bindCursor();
+
+    /* ============ SMOOTH ANCHOR SCROLL + MOBILE MENU CLOSE ============ */
+    const mobileMenu = document.getElementById('mobile-menu');
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href');
+        if (id.length > 1) {
+          e.preventDefault();
+          document.querySelector(id)?.scrollIntoView({
+            behavior: 'smooth'
+          });
+          mobileMenu.classList.add('hidden');
+        }
+      });
+    });
+
+    /* ============ SCROLL SPY ============ */
+    const spyLinks = [...document.querySelectorAll('.nav-link')];
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          spyLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + en.target.id));
+        }
+      });
+    }, {
+      rootMargin: '-40% 0px -55% 0px'
+    });
+    document.querySelectorAll('main section[id]').forEach(s => io.observe(s));
+
+    /* ============ REVEAL ON SCROLL ============ */
+    gsap.utils.toArray('.reveal').forEach(el => {
+      gsap.fromTo(el, {
+        opacity: 0,
+        y: 40
+      }, {
+        opacity: 1,
+        y: 0,
+        duration: .9,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 88%',
+          once: true
+        }
+      });
+    });
+
+    /* ============ TYPED ROLES ============ */
+    const roles = ['Graphic Designer', 'Print Designer', 'Social Media Designer', 'Visual Storyteller'];
+    let rIdx = 0,
+      cIdx = 0,
+      del = false;
+    const roleEl = document.getElementById('typed-role');
+
+    function typeLoop() {
+      const w = roles[rIdx];
+      roleEl.textContent = w.slice(0, cIdx);
+      if (!del) {
+        if (cIdx < w.length) {
+          cIdx++;
+          setTimeout(typeLoop, 70);
+        } else {
+          del = true;
+          setTimeout(typeLoop, 1800);
+        }
+      } else {
+        if (cIdx > 0) {
+          cIdx--;
+          setTimeout(typeLoop, 40);
+        } else {
+          del = false;
+          rIdx = (rIdx + 1) % roles.length;
+          setTimeout(typeLoop, 300);
+        }
+      }
+    }
+    typeLoop();
+
+    /* ============ SKILLS ============ */
+    function runSkillAnimations() {
+      document.querySelectorAll('.skill-fill').forEach(b => {
+        b.style.width = b.dataset.width + '%';
+      });
+      document.querySelectorAll('.counter').forEach(c => {
+        const t = +c.dataset.target;
+        gsap.fromTo(c, {
+          innerText: 0
+        }, {
+          innerText: t,
+          duration: 1.6,
+          ease: 'power2.out',
+          snap: {
+            innerText: 1
+          },
+          onUpdate: function() {
+            c.textContent = Math.round(gsap.getProperty(c, 'innerText')) + '+';
+          }
+        });
+      });
+    }
+    ScrollTrigger.create({
+      trigger: '#skills',
+      start: 'top 70%',
+      once: true,
+      onEnter: runSkillAnimations
+    });
+
+    /* ============ EDUCATION TABS ============ */
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.tab-content').forEach(t => t.classList.add('hidden'));
+        const target = document.getElementById('tab-' + btn.dataset.tab);
+        target.classList.remove('hidden');
+        gsap.fromTo(target.children, {
+          opacity: 0,
+          y: 25
+        }, {
+          opacity: 1,
+          y: 0,
+          duration: .5,
+          stagger: .08,
+          ease: 'power3.out'
+        });
+      });
+    });
+
+    /* ============ MOBILE MENU ============ */
+    document.getElementById('menu-btn').addEventListener('click', () => {
+      const hidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      if (hidden) gsap.fromTo(mobileMenu, {
+        opacity: 0,
+        y: -12
+      }, {
+        opacity: 1,
+        y: 0,
+        duration: .35,
+        ease: 'power2.out'
+      });
+    });
+
+    /* ============ TILT ============ */
+    document.querySelectorAll('.tilt').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - .5,
+          y = (e.clientY - r.top) / r.height - .5;
+        card.style.transform = `perspective(900px) rotateY(${x*8}deg) rotateX(${-y*8}deg)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(900px) rotateY(0) rotateX(0)';
+      });
+    });
+
+    /* ============================================================ */
+    /* PROJECTS DATA — 5 Categories, 27 Works                       */
+    /* ============================================================ */
+    const B = 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/';
+    const PROJECTS = [{
+        cat: 'product',
+        src: B + 'AVvXsEjOQeNLQm93bmSVd8zYeCbKtt2yr3SO951gt1DXMP3Q-PH0jxIlm3Qtp80jKnhEVq0vHwb89-U-iIv89pqDI0gqKxPJL9dTxA1v-ZiE4L3BKY5fNKVQPdM1X51JmlGdF65ypwcXCTvEoJ6hV_e-pFyx0VQ7Soivb6RgCtJBPj7YkjZSAcETS0AcmF59mus/s320/work%20(62).jpg'
+      },
+      {
+        cat: 'product',
+        src: B + 'AVvXsEiHbmwNA6Boaf2-bAoBq6mtznpPBm1z1TrMojH5-mI60WacYRf484HGHEwjRUiIozI5qQiOmWwH-rN-IuDBHyBCTU0HB3oqbuWF1hxOFqSWkpjuPcPdu3Iqm5Shp_QV2_e3W8qrsblEPsGH6nxG5y4g12FufNK9mdvVkl7sm7V_rRrBV7VcMJvCZefDLSE/s320/work%20(64).jpg'
+      },
+      {
+        cat: 'product',
+        src: B + 'AVvXsEgyQMt6swOenAtKkEVy0icbsjABakXm7fh7JCvO036VyVojfLikmkeDomU3W44OtNr7g3IPKh_LZ3KZP0c388oThST-uBoyNDblX8iR6VO7hzbytUwpROCW0axX_8pUOpGHf8tkAp6z0Ji5-vHg-ZXwsluKJFHB3RPWQWRkLoAKFZHf8MdQFWHyKlC7lJM/s320/work%20(66).jpg'
+      },
+      {
+        cat: 'product',
+        src: B + 'AVvXsEjL1dPRFMohZ_AvDYa6wxSDjC-ymrwXjJHwZBlXsj_Y2TzCvdZPsCdGM5vNqmXfEG4uLCaEl92HeLsXaKgx_h2jFTLWwre0M-TVyJchBtuGSVQj-91hRXKa5jI9LCJNufp_2_yvRqxOBIm3JRTWZFe4gO6xtq1RAJfAHMV6M_4yO_zOfzn6xFn4Cfd2gfw/s320/work%20(69).jpg'
+      },
+      {
+        cat: 'product',
+        src: B + 'AVvXsEh-k_UF4Fpve9HO6n8UsPvOrSR6cR_n8aEw2_X8heUx1M6FTaw_Igh5-iwCCrl2Fb2tciHc-NtkWIdM02_YRnjNBUGmqvUWO0qB9aJckTpVGNdI9V6qKchcU3JmUoDYqMTICn62F5UU5RZk4bON8nTghLsQ5v4dxTvEzEjPmiEZApDEfN5z-BmF8lmjJ-A/s320/work%20(84).jpg'
+      },
+      {
+        cat: 'product',
+        src: B + 'AVvXsEgqWomtqUvcLgnFInuOrgnxEZLwtSsUX9649_qKGb6_WiW6gI00_8F66w9zxYpaiAgnXVMAbFfKrLgft0U130VfOLPrlA_sJ1Q-EjJTkPM9rafyJZsCZPF13ndHjaB9AXcGJMyCvscGkWIup-Ydk99WaeWNDBnEQuwHq4yXeFmP4TBuupOud7T6z-5jRZ0/s320/work%20(96).jpg'
+      },
+      {
+        cat: 'product',
+        src: B + 'AVvXsEgv1zE5Ei9AvGSCE-eLGlcx0CVU5DCzOotyafpfy8CcRshUT8UhUTCqfH4P6XSg0qIRLcjv5pPidkZqBpZnQQ-4CVzyAiOO4ET5izvWTI_o6S-f0cDDq3ayibE9uUo9A5bWMitFrRfxoKf08LO5KFNPWRvkhaV5YlpCxZA16O2F9rmEZTXhQXfTln8LSNM/s320/work%20(102).jpg'
+      },
+      {
+        cat: 'product',
+        src: B + 'AVvXsEiaI9R4RHsiOh2x-jOzjbGsGIWtypCY_H_xcunosiUmeXq1z2VWtrmhmIS2Ybf3BZsbD_EsP7qv8dwMCTIDSsgDolOuKIrmKBBwguRCPyt9oKXd2hvFOBzbFo-h2j8pttkT1fq2DWqCbdeRzveUHrCG1dN-6WztWIpdf3fLuqn3n61-rkpDvOFW7QP0kqU/s320/work%20(120).jpg'
+      },
+      {
+        cat: 'engagement',
+        src: B + 'AVvXsEjj8-YKtaD3bQqUAkUOmVZw9LZl6T2XXCDNMw0u-OB76QC5-57A6L0sZ0odJaThWDzV52-9OCzVV3sfK8iuMkjqPj3HdRRH2uv1EYX3gzMOVN1xXrybYfKN_dq2bpX2NfX41NhAI106ngGNKA8h9AXrB09Qb4qTy-w4tsuZohzis7KTmuWr7UqNyxCpi6k/s320/work%20(110).jpg'
+      },
+      {
+        cat: 'engagement',
+        src: B + 'AVvXsEi5eEv5-_h2Tu_k9P8abosE0zg3Rw5w1vaKrGFqowtRKvi7dIDvQ-zm9X9yZPLViWVkGcmUg2j2bxklJwsHoWHOQd0_HPUOCfZG44TlfdgEO_SIvCm2-jR-BPqt7LvNUYyMDSiAx2mYiUZjmogdEfk-WHPZvCj2DPxKHqdxYBfTD1t78KneHyxzgmMOuaE/s320/work%20(129).jpg'
+      },
+      {
+        cat: 'engagement',
+        src: B + 'AVvXsEjKkBgoLB_7l-oXDdX8MkoSmZgLeo5s5oDFhcmNU7dyJlUyjsHShT82Jhqem-6BGWd7pd8b2yIPFxLtTlqlk18tl8wAl6ZmxHaVTr1zmzIpuJpSM_GTYWF_2Mijm2Ncc0iJTzmgXcIR0xT_jxWEhEeX6kTyIRIIs_ybEWnCUJrPj1JF99wM8qs4KSAku1U/s320/work%20(131).jpg'
+      },
+      {
+        cat: 'engagement',
+        src: B + 'AVvXsEjbzdtfR-3d2SfbE-UHx52pTJ708Dlxhyphenhyphen71WfdQLenOD147WR-dUBbEKNw2J0pTo8vVXQV7W16s13__o1rLlVNc6ISsyfFZVKaxTJ2glBxH0a_aqp_a7eyfqORNl2FaYW1vXuhjTrFA-MXVbbGbVmA-C1Jupm-Fsg6261B7uNeakPQ5tzM9mJdbWt4bFu0/s320/work%20(74).jpg'
+      },
+      {
+        cat: 'organization',
+        src: B + 'AVvXsEiBJoZ5lA5htWJaTZ8mQj5aan7ZOkvlY3gQb_vskwIQqeth7V1hUCFUVUOGIAP33MB6A2tbzOI_uj6ZYL1acfdjPYTsvpeTBrb4pmVXVvthDcvaM899jyER6YvcybIokmthd5duaFjMCrWlvkz5UC_bVzo28koUyw1kxd9toHZTpDfpX8xqEnleSD6iB58/s320/work%20(17).jpg'
+      },
+      {
+        cat: 'organization',
+        src: B + 'AVvXsEjTbKV9B4O0qlLs8_Bb6eHXqp8Y-J0ACzubR1I_rKn2HK3ZenhZOfjJoLufVM0E_g5_AYmNWQTZdidSrQOY-Gnj5PLYeboa2k3joLzi5tRGLZwawkqySPUrXRtX-b-MAUVOJZfSZKxB4uQ07oVFIyS5iOQNwLAK21dP9eKirm2GpSbdMSsAGiMcyDhHEpY/s320/work%20(32).jpg'
+      },
+      {
+        cat: 'organization',
+        src: B + 'AVvXsEhPtxklvWdsTNthATuR_eTJxkDI3ezBxJfvWU8hoLihJrhSebs3Bb-fS4qyKT7lZ-y91is6MUmETWwit7aKjYPeWkOcpN6UsVJVINqSZPrGVFvGxlnaMws0uOrDEXIZwbOUhFIAmjhNaHhBNaE8e7Jm6gTceLYNMonXIRJraiHCqEZTutVxjdKuwp4qVf0/s320/work%20(38).jpg'
+      },
+      {
+        cat: 'organization',
+        src: B + 'AVvXsEjFZ-68qHMtT9ZK9IJO58adokD2lPYH2B8wSI4Pop4l3Kqgvs4RTgOSI3qspEP0fIpX2Tk-5vrpsSnUrECoBfLfhH9c5SsvaxStcf8EBlwWpsYYEVpX2ytZp1RTrsWdZorLbIvZR9MIgal4E2X2pqblw46LlsLbpgfpa5WgDPEWIORr5VPJvbv_HwFFu50/s320/work%20(55).jpg'
+      },
+      {
+        cat: 'organization',
+        src: B + 'AVvXsEgVlxj395l8r8bjjiSrp1avrEiEzYkKa3HOjwxx6e7fA11cuiWF1jrm-jXYtQgEswBbWf6y2HNUVkW0X9F2zd5z1qiDr1wmQmt6gNyKHyv-wBkEilSWLv9YhnyiLuZbm69Zpr_825Yx4Q5ATJWUUtIqL1momBlldI3GERSLO5ZMUsSnjVEZHdyzv7Kjj-s/s320/work%20(58).jpg'
+      },
+      {
+        cat: 'organization',
+        src: B + 'AVvXsEjk0-qNm0vi93LAvWjEV4PinPv_twfVz49Vr7N0dyYFCpRk5Xt2CZXqErxxLbAf4elfcpF0G9eEyb4HFrRHTqBSCCjVthto_j_smjbmj6B-uBEe_uT-xIl2_NYUw478pS4EXFX4CCefdxrU-AyDVg2byvtS0HduwtApQac0JIMKNEWu0FPItv7XQBGriP8/s320/Beige%20Green%20and%20Red%20Illustrated%20Bangladesh%20Victory%20Day%20Instagram%20Post%20(2).jpg'
+      },
+      {
+        cat: 'organization',
+        src: B + 'AVvXsEhIyk7Qe_WIMsl5iLNelX2ef8XSR86Cw6_sHv6acj86MrlidXIcb6xmd4qksYjNjU3ni1PAu24cZVSTmVEek3Q5MgC7OlxKeBEu2wmeYQE0hI8ZNS34zhl8UwygAbipcClt9VlW3fFm_BKLIGewQepIteHNjWSnXXrtuO8IfgOtZU40Zq9xn6bmQ4KYWRo/s320/Beige%20Green%20and%20Red%20Illustrated%20Bangladesh%20Victory%20Day%20Instagram%20Post%20(4).jpg'
+      },
+      {
+        cat: 'banner',
+        src: B + 'AVvXsEjRL8PrBoa4JmOn6Jw7xqHjki_uAXWJq1xJxp_N8jGKuheCz4lU6KhXfab76JKoISCRV7h-Obh7V8oxQUvvXjKL3Tv4AP8LzgH84pX0hfBTVpi3HX8iWXt5wB4USHiVvANXUpF2T5MKjHptpaYw5-MiYPi0T7U8fMODA82FxPd0Jmhk_4YZD8Qt-qXwHBg/s320/my-work-01.png'
+      },
+      {
+        cat: 'banner',
+        src: B + 'AVvXsEib8cun-AEJGpoSpYhZdbXrIUdcrSbVHCNf3BNn2YBPJOCUx3HnTo3fkbGg-BzmgTZ123L8Mjf0tMwASaWxADi-Deew0siIbvkP_H8thc9vomuRyF-HIEZQVpSnaz6z4I_HrqVtRO6ZW-IdZvGHP47_JRobNfv8rFAubqKFc2p_WrK8YXzL3D56OL6L18s/s320/work%20(3).jpg'
+      },
+      {
+        cat: 'banner',
+        src: B + 'AVvXsEhpuHeeE6wM6OAotsPTY6_tYaU12HUKeZ4IIv7H2gP6nE8VBocHPqYWmr201XYbKexGEEOASrWKwyycJUXGeRkVuOYz5piieXK6lCrT17R0PExKcEeNJxN8iht41xh-P01PolgfB1D38gcLj3v5MI5JNuQTZ-AAqH_Pip1I0imaO47MBEAsTBzA7HTb2dQ/s320/work%20(6).jpg'
+      },
+      {
+        cat: 'banner',
+        src: B + 'AVvXsEg_uE_UZipudwkzKP8uN-gJ1YXDUJZ2m8-IenGZQHMFRioLdN5kBYDvVZYXb27yrN_qQrbTconE844dEp1rK9CD6C0s0KWfIaOgCm0D6BJ8r5CiLetTv9ihTPgt16pQM0ysTxWWRol8M9DYfyHWt8wsOzLz8EEfNpv5Kb0JxQ9sFA_rnWqz98U9XirXoe8/s320/work%20(156).jpg'
+      },
+      {
+        cat: 'news',
+        src: B + 'AVvXsEgpHq8TwYAC11JUEXbdSVAm92NCkYh3LwM-jt6dcd-hdM2S9juh1ms8Xz7NSuCulPLZTnn2aO2fTLWfHx4hD9JINXruU-T35F6ayzra8VgvOURBMSLcdLLC5ShtQeWTNy5Gm1QdRKYCcn9Sd40vFwIbmW8JTjObVF1p1QfqDfiPtGDuiTLhTbj7wrVOozg/s320/work%20(15).jpg'
+      },
+      {
+        cat: 'news',
+        src: B + 'AVvXsEhLIwWYSCXD4pcnh5dIlTjdq_pLmm3F6fCu94_XlOXK-gRBvUrNlYQj1k9HQpbilS0ei-VbMQZ8YGkvRv09gT5z7xkGYGyzj8FOOwRcIoc0CmclaNcm37CvYicBcid4SuMIWokyB0gHZvG_5qcUZJrInJLp-mLoAkcQzsxg44Lcd1Ihyphenhyphenn4pNOCxI-N-HNg/s320/work%20(33).jpg'
+      },
+      {
+        cat: 'news',
+        src: B + 'AVvXsEiI6EnRdypBbD2yl9t-Yv1P45ipr7GBih8PGrALC5kwoZYRWSQuoj7Fhu3Mu6fOFs_YUbRxycS42lTW9bmIEiGSHaMhgi-Eny2jMThDnFMOdLSJGw3goN4x6798UMhqg2pBBFZEv6ujJPgNqLlYFNCziXShAIOrxwDqN4s7AlBy6x3wHVLI2L2Sbd-ZCRQ/s320/819358661_122099602575488695_6611113117792189320_n.jpg'
+      },
+      {
+        cat: 'news',
+        src: B + 'AVvXsEihpf-ngM0IIh3iXl-VwQ6TmP26ALciAiBFwyMHVNV_9l6RPYlMrKjbt8r76LZhc3xhKz-2ZktQt_iiMWuZJMB609x-w0wwIlvDn6oGtkzKB169ehPJ8dEI6khL7APeOZz5SeNhVoUtOLstiJlJQdLmPcab6SRetDo1BUSJlEmpdA085VrWuSjHPfc27Wc/s320/work%20(91).jpg'
+      }
+    ];
+    const CAT_LABELS = {
+      product: 'Product Design',
+      engagement: 'Engagement Post',
+      organization: 'Organization Social Media',
+      banner: 'Banner & Printing Design',
+      news: 'News Portal Post'
+    };
+    const up = (u, s) => u.replace('/s320/', '/s' + s + '/');
+
+    let curFilter = 'all',
+      visible = [];
+    const gallery = document.getElementById('gallery');
+
+    function renderGallery() {
+      visible = PROJECTS.filter(p => curFilter === 'all' || p.cat === curFilter);
+      document.getElementById('work-count').textContent = visible.length;
+      gallery.innerHTML = visible.map((p, i) => `
+    <div class="g-item glass" data-i="${i}">
+      <img src="${up(p.src,600)}" alt="${CAT_LABELS[p.cat]}" loading="lazy">
+      <div class="g-overlay">
+        <div class="g-zoom">⤢</div>
+        <div class="text-white font-semibold text-sm">${CAT_LABELS[p.cat]}</div>
+        <div class="text-gray-400 text-xs mt-0.5">Md. Abdur Bari Rifat</div>
+      </div>
+    </div>`).join('');
+      gsap.fromTo('.g-item', {
+        opacity: 0,
+        y: 30
+      }, {
+        opacity: 1,
+        y: 0,
+        duration: .6,
+        stagger: .05,
+        ease: 'power3.out'
+      });
+      gallery.querySelectorAll('.g-item').forEach(item => {
+        item.addEventListener('click', () => openLB(+item.dataset.i));
+      });
+      bindCursor();
+    }
+    renderGallery();
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        curFilter = btn.dataset.filter;
+        renderGallery();
+      });
+    });
+
+    /* ============ LIGHTBOX ============ */
+    const lb = document.getElementById('lightbox'),
+      lbImg = document.getElementById('lb-img');
+    const lbCap = document.getElementById('lb-caption'),
+      lbCnt = document.getElementById('lb-counter');
+    let lbIdx = 0;
+
+    function openLB(i) {
+      lbIdx = i;
+      updateLB();
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      gsap.fromTo(lbImg, {
+        opacity: 0,
+        scale: .92
+      }, {
+        opacity: 1,
+        scale: 1,
+        duration: .4,
+        ease: 'power3.out'
+      });
+    }
+
+    function updateLB() {
+      const p = visible[lbIdx];
+      lbImg.src = up(p.src, 1600);
+      lbCap.textContent = CAT_LABELS[p.cat];
+      lbCnt.textContent = (lbIdx + 1) + ' / ' + visible.length;
+    }
+
+    function closeLB() {
+      lb.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function stepLB(d) {
+      lbIdx = (lbIdx + d + visible.length) % visible.length;
+      gsap.fromTo(lbImg, {
+        opacity: 0,
+        x: d * 40
+      }, {
+        opacity: 1,
+        x: 0,
+        duration: .35,
+        ease: 'power2.out'
+      });
+      updateLB();
+    }
+    document.getElementById('lb-close').addEventListener('click', closeLB);
+    document.getElementById('lb-backdrop').addEventListener('click', closeLB);
+    document.getElementById('lb-prev').addEventListener('click', () => stepLB(-1));
+    document.getElementById('lb-next').addEventListener('click', () => stepLB(1));
+    document.addEventListener('keydown', e => {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLB();
+      if (e.key === 'ArrowLeft') stepLB(-1);
+      if (e.key === 'ArrowRight') stepLB(1);
+    });
+
+    /* ============ CONTACT FORM ============ */
+    document.getElementById('contact-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const btn = document.getElementById('submit-text');
+      btn.textContent = 'Message Sent ✓';
+      setTimeout(() => {
+        btn.textContent = 'Send Message ✦';
+        e.target.reset();
+      }, 2500);
+    });
+
+    </script>
+  </body>
+
+</html>
+```
